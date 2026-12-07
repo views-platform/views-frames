@@ -230,12 +230,20 @@ def main() -> None:
     parser.add_argument(
         "--which", choices=("overlay", "detail", "all"), default="all",
     )
+    parser.add_argument(
+        "--n", type=int, default=2000,
+        help=(
+            "draws per synthetic distribution (default: 2000). Pass the "
+            "delivery's own sample size to show what a consumer's data can "
+            "actually contain; the histograms come out correspondingly coarse."
+        ),
+    )
     args = parser.parse_args()
     args.figdir.mkdir(parents=True, exist_ok=True)
     if args.which in ("overlay", "all"):
-        make_overlay(args.figdir)
+        make_overlay(args.figdir, n=args.n)
     if args.which in ("detail", "all"):
-        make_detail(args.figdir)
+        make_detail(args.figdir, n=args.n)
 
 
 if __name__ == "__main__":
